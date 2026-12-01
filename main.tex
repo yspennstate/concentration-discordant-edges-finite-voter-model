@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Concentration of discordant edges in the finite voter model},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Universal variance bound 4q(1+2t)/N, Bernstein exponential tail, complete-graph sharpness, and small-time cubic counterexample for voter discordant edges}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Concentration of discordant edges in the voter model]{Concentration of discordant edges in the finite voter model}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60K35, 60E15, 05C81}
+\keywords{Voter model, discordant edges, concentration inequalities, backward martingale, coalescing random walks}
+
+\begin{document}
+
+\begin{abstract}
+Let $D_t$ be the fraction of discordant edges at time $t$ in the rate-one voter model on a finite simple $d$-regular graph with $N$ vertices and independent $\operatorname{Bernoulli}(u)$ initial opinions ($q = u(1 - u)$). We prove the universal deterministic-graph variance bound $\Var_u(D_t) \le 4 q (1 + 2t) / N$ and an explicit Bernstein-type exponential tail bound, uniformly over all graphs, degrees $d \ge 1$, and times $t \ge 0$. In particular, $D_{t_N}$ concentrates around its mean at scale $C_N \sqrt{t_N / N}$ whenever $C_N \to \infty$ and $\inf_N t_N > 0$, resolving the diverging-time concentration question posed by Avena, Baldasso, Hazra, den Hollander, and Quattropani (ALEA 21, 2024, equation~(1.9)). We also extend the variance bound to irregular graphs via stationary weights, prove via exact complete-graph moments that the $t / N$ scaling is sharp when degrees grow, and construct a cubic-graph counterexample showing why arbitrary times $t_N \to 0$ cannot be included.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $G = (V, E)$ be a finite simple undirected graph without isolated vertices, with $N = |V|$ vertices, $m = |E| > 0$ edges, and vertex degrees $\deg(x)$. In the rate-one voter model $\eta_t \in \{0, 1\}^V$, each vertex $x$ carries an independent rate-$1$ Poisson clock and, upon ringing, copies the opinion of a uniformly random neighbor. Starting from independent $\operatorname{Bernoulli}(u)$ initial opinions ($u \in [0, 1]$, $q := u(1 - u)$), define the discordant-edge fraction
+\begin{equation}\label{eq:obs}
+F(\eta) = \frac{1}{m} \sum_{\{x, y\} \in E} \one_{\{\eta(x) \ne \eta(y)\}}, \qquad D_t = F(\eta_t).
+\end{equation}
+Write $\Pp_u, \E_u, \Var_u$ for probability, expectation, and variance conditional on the fixed graph $G$ (and $\Pp_\xi, \E_\xi, \Var_\xi$ for a deterministic initial state $\xi$).
+
+Avena, Baldasso, Hazra, den Hollander, and Quattropani~\cite[Theorems~1.2--1.3 and Proposition~5.1]{ABHHQ2024} proved fixed-threshold concentration of $D_t$ on uniform regular random graphs at sublinear times, without obtaining a shrinking-scale rate or a deterministic-graph bound, and posed in~\cite[equation~(1.9)]{ABHHQ2024} (repeated in Capannoli and den Hollander~\cite[Section~3.3, p.~33]{CDH2024}) the question of concentration at the shrinking scale $C_N \sqrt{t_N / N}$. In a separate direction, Chen, Choi, and Cox~\cite{CCR2008} introduced semigroup-coupling methods for voter-model observables, whereas our setting requires tracking both random initial spins and dynamic updates uniformly over all finite graphs. By combining exact conservation of stationary-weighted disagreement mass with a joint coordinate-reveal and backward-martingale decomposition, we establish universal deterministic-graph variance and exponential tail bounds resolving the shrinking-scale question for all times bounded away from zero.
+
+\begin{theorem}[Universal variance and exponential concentration on regular graphs]\label{thm:main}
+For every finite simple $d$-regular graph $G$ ($d \ge 1$, not necessarily connected), every $u \in [0, 1]$, and every $t \ge 0$,
+\begin{align}
+\Var_u(D_t) &\le \frac{4 q (1 + 2t)}{N}, \label{eq:var} \\
+\Pp_u\bigl(|D_t - \E_u D_t| \ge a\bigr) &\le 2 \exp\!\left(-\frac{N a^2}{2 + 8t + 4a / 3}\right) \qquad (a > 0). \label{eq:tail}
+\end{align}
+\end{theorem}
+
+\begin{corollary}[Shrinking-scale concentration]\label{cor:target}
+For any sequence of finite simple regular graphs $(G_N)$ and positive sequences $(t_N), (C_N)$,
+\begin{equation}\label{eq:cheb}
+\Pp_u\Bigl(|D_{t_N} - \E_u D_{t_N}| > C_N \sqrt{t_N / N}\Bigr) \le \frac{4 q (2 + 1 / t_N)}{C_N^2}.
+\end{equation}
+In particular, the probability tends to $0$ whenever $C_N \to \infty$ and $\inf_N t_N > 0$ (including $t_N \to \infty$).
+\end{corollary}
+
+Intuitively, why does a completely graph-independent bound $4 q (1 + 2t) / N$ hold without any expansion, girth, or connectivity assumption? Under the basic copying coupling of two voter configurations, the disagreement indicator $\zeta_t(x) = |\eta_t(x) - \xi_t(x)|$ itself evolves as a voter model, so its stationary-weighted mass $W(\eta_t, \xi_t) = \sum_x \pi_x |\eta_t(x) - \xi_t(x)|$ is an exact martingale—meaning expected disagreement mass is conserved identically at all times. Because flipping a single spin $x$ changes $F(\eta)$ by at most $\deg(x) / m = 2 \pi_x$, every time-propagated expectation $h_s = P_{t - s} F$ inherits the exact same coordinate sensitivity $|h_s(\eta^x) - h_s(\eta)| \le 2 \pi_x$. Decomposing $D_t - \E_u D_t$ into the initial coordinate-reveal martingale plus the backward martingale $M_s = h_s(\eta_s)$—whose jumps are bounded by $2 \pi_x$ and occur at mean rate at most $2q$ per vertex—immediately produces both~\eqref{eq:var} (Figure~\ref{fig:universal}) and the Bernstein exponential tail~\eqref{eq:tail} (Figure~\ref{fig:tail}).
+
+Section~\ref{sec:contract} proves conservation of expected weighted disagreement mass and the general-graph variance bound (Proposition~\ref{prop:general}). Section~\ref{sec:tail} derives the explicit exponential moment bound~\eqref{eq:tail}. Section~\ref{sec:complete} computes exact moments on $K_N$ proving that the $t / N$ scaling is sharp when degrees grow (Figure~\ref{fig:complete}). Section~\ref{sec:small} derives the exact $t = 0$ variance identity and the cubic-graph counterexample ruling out arbitrary vanishing times $t_N \to 0$. Section~\ref{sec:dual} gives an independent coalescing-walk derivation, summarizes exact finite-state checks, and states open questions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_universal_variance_bound.pdf}
+\caption{Normalized exact finite-state variances $N \Var_u(D_t) / (4q)$ on six regular graphs for (a) $u = 0.23$ and (b) $u = 1/2$, compared with the universal bound $1 + 2t$ (dashed black curve). Curves are matrix-exponential evaluations of enumerated $2^N$-state voter generators.}
+\label{fig:universal}
+\end{figure}
+
+\section{Disagreement conservation and general-graph variance}\label{sec:contract}
+
+On any finite simple graph $G = (V, E)$ without isolated vertices, define the neighbor kernel $p(x, y) = \one_{\{x, y\} \in E} / \deg(x)$, its stationary measure $\pi_x = \deg(x) / (2m)$ (satisfying $\sum_x \pi_x p(x, y) = \pi_y$), and the weighted Hamming distance $W(\eta, \xi) = \sum_x \pi_x |\eta(x) - \xi(x)|$. Let $P_t f(\eta) = \E_\eta[f(\eta_t)]$ be the voter semigroup, and write $\eta^x$ for $\eta$ with the spin at $x$ flipped.
+
+\begin{lemma}[Conservation of expected disagreement mass]\label{lem:contract}
+Couple two voter trajectories $(\eta_t)$ and $(\xi_t)$ using the same Poisson copying arrows. Then $\E W(\eta_t, \xi_t) = W(\eta_0, \xi_0)$ for all $t \ge 0$. Consequently, if $f$ is $L$-Lipschitz with respect to $W$, then so is $P_t f$. In particular, for every $t \ge 0$, $\eta \in \{0, 1\}^V$, and $x \in V$,
+\begin{equation}\label{eq:sens}
+\bigl|P_t F(\eta^x) - P_t F(\eta)\bigr| \le 2 \pi_x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The disagreement vector $\zeta_t(x) = |\eta_t(x) - \xi_t(x)|$ updates by copying $\zeta(x) \leftarrow \zeta(y)$ at every arrow $x \leftarrow y$, so its weighted mass has generator drift $\sum_{x, y} \pi_x p(x, y)(\zeta(y) - \zeta(x)) = 0$ and is a bounded martingale on a finite state space. Hence $|P_t f(\eta) - P_t f(\xi)| \le L \E W(\eta_t, \xi_t) = L W(\eta, \xi)$. Flipping $x$ alters at most $\deg(x)$ edge indicators in~\eqref{eq:obs}, changing $F$ by at most $\deg(x) / m = 2 \pi_x$; telescoping along differing vertices shows $F$ is $2$-Lipschitz for $W$, yielding~\eqref{eq:sens}.
+\end{proof}
+
+Write the voter generator in spin-flip form as $\mathcal{L} f(\eta) = \sum_x c_x(\eta)[f(\eta^x) - f(\eta)]$, where $c_x(\eta) = \sum_y p(x, y)\one_{\{\eta(x) \ne \eta(y)\}} \le 1$. Fix $t \ge 0$ and put $h_s = P_{t - s} F$ ($0 \le s \le t$). By the backward Kolmogorov equation $\partial_s h_s + \mathcal{L} h_s = 0$, $M_s = h_s(\eta_s)$ is a martingale from $M_0 = P_t F(\eta_0)$ to $M_t = D_t$ with predictable quadratic-variation density $\Gamma h_s(\eta_s) = \sum_x c_x(\eta_s)[h_s(\eta_s^x) - h_s(\eta_s)]^2$.
+
+\begin{lemma}[Flip-rate and initial-variance bounds]\label{lem:iid}
+Under independent $\operatorname{Bernoulli}(u)$ initial spins, $\E_u c_x(\eta_s) \le 2q$ for every $x \in V$ and $s \ge 0$. Moreover, any function $f : \{0, 1\}^V \to \R$ with coordinate sensitivities $b_x = \sup_\eta |f(\eta^x) - f(\eta)|$ satisfies $\Var_u(f(\eta_0)) \le q \sum_x b_x^2$.
+\end{lemma}
+
+\begin{proof}
+By coalescing-walk duality, $\Pp_u(\eta_s(x) \ne \eta_s(y)) = 2 q \Pp_{x, y}(\text{ancestors distinct at } 0) \le 2 q$, giving $\E_u c_x(\eta_s) \le 2q$. Revealing the initial spins one vertex at a time yields a martingale whose increment at vertex $x$ takes two values separated by at most $b_x$ with probabilities $u$ and $1 - u$, hence conditional variance at most $q b_x^2$; orthogonality of increments proves the variance bound.
+\end{proof}
+
+\begin{proposition}[General-graph variance bound]\label{prop:general}
+For every finite simple graph without isolated vertices, every $u \in [0, 1]$, and every $t \ge 0$,
+\begin{equation}\label{eq:irregular}
+\Var_u(D_t) \le 4 q (1 + 2t) \sum_{x \in V} \pi_x^2, \qquad \Var_\xi(D_t) \le 4 t \sum_{x \in V} \pi_x^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Orthogonality of $M_t - M_0$ to functions of $\eta_0$ yields the decomposition
+\[
+\Var_u(D_t) = \Var_u(P_t F(\eta_0)) + \E_u \int_0^t \Gamma h_s(\eta_s)\,\mathrm{d}s.
+\]
+By Lemmas~\ref{lem:contract} and~\ref{lem:iid}, $\Var_u(P_t F(\eta_0)) \le 4q \sum_x \pi_x^2$ and $\E_u \Gamma h_s(\eta_s) \le 4 \sum_x \pi_x^2 \E_u c_x(\eta_s) \le 8q \sum_x \pi_x^2$, giving the first bound; for deterministic $\xi$, the initial term vanishes and $c_x \le 1$ gives the second.
+\end{proof}
+
+On any $d$-regular graph, $\pi_x = 1/N$ so $\sum_x \pi_x^2 = 1/N$, proving~\eqref{eq:var} and Corollary~\ref{cor:target}.
+
+\section{Explicit exponential tail bound}\label{sec:tail}
+
+Assume $G$ is $d$-regular and set $b = 2/N$. For $\theta \in \R$, put $\psi(z) = e^z - 1 - z$. Because every jump $\Delta = h_s(\eta^x) - h_s(\eta)$ satisfies $|\Delta| \le b$ by~\eqref{eq:sens}, power-series comparison gives $\psi(\theta \Delta) \le \psi(|\theta| b)$. Using $\sum_x c_x(\eta) \le N$ and the backward equation $\partial_s h_s + \mathcal{L} h_s = 0$,
+\[
+(\partial_s + \mathcal{L}) e^{\theta h_s(\eta)} = e^{\theta h_s(\eta)} \sum_x c_x(\eta) \psi\bigl(\theta[h_s(\eta^x) - h_s(\eta)]\bigr) \le N \psi(|\theta| b) e^{\theta h_s(\eta)}.
+\]
+Thus $s \mapsto \exp\bigl(\theta h_s(\eta_s) - N s \psi(|\theta| b)\bigr)$ is a nonnegative supermartingale, yielding
+\begin{equation}\label{eq:dynmgf}
+\E\bigl[e^{\theta (D_t - P_t F(\eta_0))} \;\big|\; \eta_0\bigr] \le \exp\bigl(N t \psi(2|\theta|/N)\bigr).
+\end{equation}
+For the initial term $P_t F(\eta_0) - \E_u D_t$, Hoeffding's lemma on each coordinate-reveal martingale increment (supported on an interval of length at most $b = 2/N$) gives $\log \E_u[e^{\theta(P_t F(\eta_0) - \E_u D_t)}] \le N \cdot \frac{\theta^2 b^2}{8} = \frac{\theta^2}{2N}$. Multiplying with~\eqref{eq:dynmgf} yields
+\[
+\log \E_u\bigl[e^{\theta (D_t - \E_u D_t)}\bigr] \le \frac{\theta^2}{2N} + N t \psi(2|\theta|/N).
+\]
+For $0 \le z < 3$, the inequality $k! \ge 2 \cdot 3^{k - 2}$ ($k \ge 2$) implies $\psi(z) \le \frac{z^2}{2(1 - z/3)}$. Writing $\mathcal{V}_t = (1 + 4t)/N$, for $0 < \theta < 3N/2$ the cumulant is bounded by $\frac{\theta^2 \mathcal{V}_t}{2(1 - b \theta / 3)}$. Optimizing Chernoff's bound at $\theta = a / (\mathcal{V}_t + b a / 3) \in (0, 3N/2)$ gives $\Pp_u(D_t - \E_u D_t \ge a) \le \exp\bigl(-\frac{a^2}{2(\mathcal{V}_t + b a / 3)}\bigr) = \exp\bigl(-\frac{N a^2}{2 + 8t + 4a/3}\bigr)$. Repeating with $-\theta$ bounds the lower tail, proving~\eqref{eq:tail} and completing Theorem~\ref{thm:main}.
+
+\section{Exact complete-graph moments and $t / N$ sharpness}\label{sec:complete}
+
+On the complete graph $K_N$, the count $K_t$ of $1$-opinions is a birth--death chain jumping $+1$ and $-1$ each at rate $r(k) = k(N - k)/(N - 1)$. Putting $B_t = K_t / N$ and $H_t = B_t(1 - B_t)$, we have $D_t = \frac{2N}{N - 1} H_t$. Direct evaluation of the generator on $H(k) = k(N - k)/N^2$ and $H(k)^2$ yields the closed linear system
+\[
+\mathcal{L} H = -\lambda H, \qquad \mathcal{L} H^2 = a_N H - \mu H^2, \qquad \lambda = \frac{2}{N - 1}, \quad \mu = \frac{12}{N - 1}, \quad a_N = \frac{2 + 2/N^2}{N - 1}.
+\]
+Under $K_0 \sim \operatorname{Bin}(N, u)$, falling-factorial expansion gives $h_0 := \E_u H_0 = q(1 - N^{-1})$ and $j_0 := \E_u H_0^2 = \bigl[(N - 1)(N - 2)(N - 3) q^2 + (N - 1)^2 q\bigr] / N^3$. Solving the two ODEs yields the exact formula
+\begin{equation}\label{eq:complete}
+\Var_u(D_t) = \left(\frac{2N}{N - 1}\right)^2 \left[j_0 e^{-\mu t} + \frac{a_N h_0}{\mu - \lambda}\bigl(e^{-\lambda t} - e^{-\mu t}\bigr) - h_0^2 e^{-2 \lambda t}\right].
+\end{equation}
+For fixed $u \in (0, 1) \setminus \{1/2\}$ and $1 \ll t_N \ll N$, expanding $e^{-\lambda t}, e^{-\mu t}$ with $a_N / (\mu - \lambda) = \frac{1}{5}(1 + N^{-2})$ gives
+\[
+\Var_u(D_{t_N}) = 8 q (1 - 2u)^2 \frac{t_N}{N} + O\!\left(\frac{1}{N} + \frac{t_N}{N^2} + \frac{t_N^2}{N^2}\right) \sim 8 q (1 - 2u)^2 \frac{t_N}{N}
+\]
+(Figure~\ref{fig:complete}). Thus no $O(1/N)$ variance bound uniform over all regular degrees can hold at diverging sublinear times (the complete graph has degree $N - 1$ and does not establish a fixed-degree lower bound; at $u = 1/2$, $(1 - 2u)^2 = 0$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_complete_graph_sharpness.pdf}
+\caption{Exact complete-graph variance~\eqref{eq:complete}. (a) Rescaled variance $N \Var_u(D_t)/t$ at $t = \sqrt{N}$ (65-digit evaluation) converging to $8 u(1 - u)(1 - 2u)^2$. (b) Convergence along growing $N$ at $u = 0.23$ (limit $0.41313888$) and vanishing leading term at $u = 1/2$.}
+\label{fig:complete}
+\end{figure}
+
+\section{Initial fluctuations and a small-time cubic counterexample}\label{sec:small}
+
+At $t = 0$ on any simple $d$-regular graph, each edge indicator has variance $2q - 4q^2$, disjoint edges have covariance $0$, and each of the $N d (d - 1)$ ordered pairs of adjacent edges has covariance $q - 4q^2$. Dividing by $m^2 = (N d / 2)^2$ yields the exact identity
+\begin{equation}\label{eq:initial}
+\Var_u(D_0) = \frac{1}{N}\left[4 q (1 - 4q) + \frac{8 q^2}{d}\right] > 0 \qquad (0 < u < 1),
+\end{equation}
+already ruling out $\Var_u(D_t) \le A_0 t / N$ down to $t = 0$.
+
+\begin{example}[Cubic-graph counterexample to arbitrary vanishing times]\label{ex:small}
+Take $d = 3$, $u = 1/3$, and any even $N$ not divisible by $3$ (admissible connected cubic graphs exist for all even $N \ge 4$, e.g.\ an even cycle with opposite chords). Then $D_0 \in \frac{2}{3N} \mathbb{Z}$, whereas $\E_u D_0 = 4/9$ has distance at least $\frac{2}{9N}$ from $\frac{2}{3N}\mathbb{Z}$ (since $4N \equiv 2 \text{ or } 4 \pmod{6}$). Because $|\mathcal{L} F| \le N (2/N) = 2$, we have $|\E_u D_t - \E_u D_0| \le 2t$. Choosing $t_N = N^{-4}$ and $C_N = N^{1/4}$ gives threshold $C_N \sqrt{t_N / N} = N^{-9/4} < \frac{2}{9N} - 2 N^{-4}$ for large $N$. On the event that no clock rings before $t_N$ (exact probability $e^{-N t_N} = e^{-N^{-3}}$), $D_{t_N} = D_0$, whence
+\[
+\Pp_u\Bigl(|D_{t_N} - \E_u D_{t_N}| > C_N \sqrt{t_N / N}\Bigr) \ge e^{-N^{-3}} \longrightarrow 1
+\]
+uniformly over all cubic graphs of size $N$ (Figure~\ref{fig:tail}). Thus a lower bound on $t_N$ (or replacing $\sqrt{t_N / N}$ by $\sqrt{(1 + t_N) / N}$) is genuinely necessary.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_exponential_tail_and_counterexample.pdf}
+\caption{(a) Exponential tail~\eqref{eq:tail} versus Chebyshev bound~\eqref{eq:cheb} at $a = C\sqrt{t/N}$ ($N = 10^6$, $t = 100$, $u = 1/3$). (b) Cubic-graph counterexample of Example~\ref{ex:small} showing the no-clock deviation lower bound $2/(9N) - 2 N^{-4}$ exceeding $N^{-9/4}$ with probability $e^{-N^{-3}} \to 1$.}
+\label{fig:tail}
+\end{figure}
+
+\section{Coalescing-walk verification, finite checks, and open questions}\label{sec:dual}
+
+An independent coalescing-walk argument verifies the $O((1 + 2t)/N)$ scaling with a slightly weaker constant $4(1 + 2t)/N$. Two independent stationary rate-$1$ walks $X, Y$ meet by time $t$ with probability at most $(1 + 2t) \sum_x \pi_x^2$ (initial collision $\sum_x \pi_x^2$ plus expected diagonal jumps $2t \sum_{x, y} \pi_x \pi_y p(x, y) = 2t \sum_y \pi_y^2$). Drawing two oriented edges independently and uniformly on a regular graph, running two independent coalescing pairs, and coupling the four-lineage voter dual to them up to the first cross-meeting (assigning fresh independent $\operatorname{Bernoulli}(u)$ terminal colors upon any cross-meeting, without conditioning on avoiding a cross-meeting) yields $\Var_u(D_t) \le 4(1 + 2t)/N$.
+
+Two separate Python programs (\texttt{explore.py} and \texttt{independent\_audit.py}) execute 28,209 assertions on 44 graphs (primary suite) and 89,307 assertions across 65 graphs and 910 graph/time pairs (separate suite, enumerating copying arrows including null updates and cross-checking forward laws, backward observables, dense exponentials, and Poisson uniformization), checking coordinate sensitivities, product and deterministic variance bounds, the initial identity~\eqref{eq:initial}, exponential moment bounds, and killed two-walk duality. All finite checks corroborate the proofs and do not replace them.
+
+\subsection*{Scope limits and open questions}
+Theorem~\ref{thm:main} provides pointwise concentration on fixed finite graphs. Three natural open questions remain: (1) determine whether the optimal variance scaling at fixed degree $d \ge 3$ and sublinear diverging time $1 \ll t_N \ll N$ is $\Theta(t_N / N)$ or smaller; (2) upgrade pointwise exponential concentration~\eqref{eq:tail} to sharp time-supremum concentration over $[0, T_N]$ ($T_N = o(N)$); and (3) establish a central limit theorem for $(D_{t_N} - \E_u D_{t_N})$ at fixed degree.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the discordant-edge concentration question posed by L.~Avena, R.~Baldasso, R.~S.~Hazra, F.~den Hollander, and M.~Quattropani~\cite{ABHHQ2024} (see also~\cite{CDH2024}) and adapts the semigroup-coupling framework of J.-R.~Chazottes, P.~Collet, and F.~Redig~\cite{CCR2008}. While fixed-threshold concentration on regular random graphs and semigroup coupling methods were known previously, the universal deterministic-graph variance bound $4 q (1 + 2t) \sum_x \pi_x^2$ (Proposition~\ref{prop:general}), the explicit Bernstein exponential tail (Theorem~\ref{thm:main}), the exact complete-graph variance equivalence~\eqref{eq:complete}, and the cubic-graph vanishing-time counterexample (Example~\ref{ex:small}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/concentration-discordant-edges-finite-voter-model}
+archive the LaTeX source files, vector figures, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{ABHHQ2024,CDH2024,CCR2008}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $d = 3, u = 1/3$ vanishing-time counterexample and the $u = 1/2$ complete-graph degeneracy check), exact-state Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as dropping the $+1$ initial-fluctuation term, assuming pathwise disagreement contraction, or extrapolating complete-graph sharpness to fixed degree) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed deterministic finite-state Python verification scripts across 28209 cases on 44 graphs (primary suite) and 89307 cases across 65 graphs and 910 graph/time pairs ($2 \le N \le 10$, $0 \le t \le 10$, tolerance $3 \times 10^{-10}$, zero Monte Carlo) alongside 65-digit complete-graph moment evaluations ($N \le 10^8$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$G = (V, E), N, m, d$ & Simple graph, vertex count, edge count, common degree & Section~\ref{sec:intro} \\
+$\eta_t, \eta^x, u, q$ & Voter state, spin flip at $x$, initial $\operatorname{Bernoulli}(u)$, $q = u(1 - u)$ & Section~\ref{sec:intro} \\
+$F(\eta), D_t$ & Discordant-edge fraction and its value $F(\eta_t)$ at time $t$ & Section~\ref{sec:intro} \\
+$p(x, y), \pi_x, W(\eta, \xi)$ & Neighbor kernel, stationary weight $\deg(x)/(2m)$, weighted Hamming metric & Section~\ref{sec:contract} \\
+$P_t, \mathcal{L}, c_x(\eta)$ & Voter semigroup, generator, spin-flip rate at vertex $x$ & Section~\ref{sec:contract} \\
+$h_s, M_s, \Gamma h_s$ & $P_{t - s} F$, backward martingale $h_s(\eta_s)$, bracket density & Section~\ref{sec:contract} \\
+$b, \psi(z), \mathcal{V}_t$ & Jump bound $2/N$, $e^z - 1 - z$, variance proxy $(1 + 4t)/N$ & Section~\ref{sec:tail} \\
+$K_t, B_t, H_t, \lambda, \mu, a_N$ & Complete-graph $1$-count, density, $B_t(1 - B_t)$, moment rates & Section~\ref{sec:complete} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABHHQ2024}
+L. Avena, R. Baldasso, R. S. Hazra, F. den Hollander, and M. Quattropani,
+\emph{Discordant edges for the voter model on regular random graphs},
+ALEA Lat. Am. J. Probab. Math. Stat. 21 (2024), 431--464, doi:10.30757/ALEA.v21-18.
+
+\bibitem{CDH2024}
+F. Capannoli and F. den Hollander,
+\emph{Interacting particle systems on random graphs},
+EURANDOM lecture notes, Section 3.3, p. 33, 2024.
+
+\bibitem{CCR2008}
+J.-R. Chazottes, P. Collet, and F. Redig,
+\emph{Coupling, concentration inequalities and stochastic dynamics},
+J. Math. Phys. 49 (2008), 083508, arXiv:0708.2152.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
