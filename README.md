@@ -14,7 +14,7 @@ yielding concentration at scale $C_N \sqrt{t_N / N}$ whenever $C_N \to \infty$ a
 
 ## Repository contents
 
-- `main.tex` / `main.pdf`: Manuscript source and compiled PDF.
+- `main.tex` / [`main.pdf`](main.pdf): Manuscript source and compiled PDF.
 - `figures/`: Clean vector PDF figures (`fig1_universal_variance_bound.pdf`, `fig2_complete_graph_sharpness.pdf`, `fig3_exponential_tail_and_counterexample.pdf`).
 - `explore.py`: Deterministic finite-state matrix-exponential and killed-walk verification across 44 graph cases (28,209 assertions) plus 65-digit complete-graph checks.
 - `independent_audit.py`: Clean-room independent finite-state verification across 65 graph cases and 910 graph/time pairs (89,307 assertions).
